@@ -55,8 +55,11 @@ h2 { font-size: 1.8rem; margin-bottom: 1rem; }
 
 .hero { min-height: 75vh; display: flex; flex-direction: column; justify-content: center; }
 .hello { color: var(--accent); font-weight: 600; }
-.hero h1 { font-size: clamp(3rem, 10vw, 5.5rem); line-height: 1.05; margin: .3rem 0 1rem; }
-.tagline { max-width: 560px; font-size: 1.15rem; color: var(--muted); }
+.hero h1 { font-size: clamp(2.6rem, 9vw, 5rem); line-height: 1.05; margin: .3rem 0 .8rem; }
+.role { font-size: clamp(1.15rem, 3.5vw, 1.5rem); font-weight: 600; margin-bottom: 1rem; }
+.role .sep { color: var(--accent); margin: 0 .3rem; }
+.tagline { max-width: 620px; font-size: 1.1rem; color: var(--muted); }
+.location { margin-top: .8rem; color: var(--muted); font-size: .95rem; }
 
 .buttons { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
 .btn {
@@ -65,8 +68,14 @@ h2 { font-size: 1.8rem; margin-bottom: 1rem; }
 }
 .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
 .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+[data-theme="dark"] .btn.primary { color: #15141a; }
+.btn.small { padding: .45rem 1rem; font-size: .9rem; }
 
-.skills { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+.sub { font-size: 1.2rem; margin: 2.5rem 0 1rem; }
+.skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.skill-group { padding: 1.1rem 1.2rem; border-radius: 14px; background: var(--card); border: 1px solid var(--border); }
+.skill-group h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: .6rem; }
+.skills { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
 .skills li {
   padding: .35rem .9rem; border-radius: 999px; font-size: .9rem;
   background: var(--card); border: 1px solid var(--border);
@@ -85,8 +94,45 @@ h2 { font-size: 1.8rem; margin-bottom: 1rem; }
 .card .meta { display: flex; gap: 1rem; font-size: .85rem; color: var(--muted); }
 .card .lang { color: var(--accent); font-weight: 600; }
 
+/* Öne çıkan projeler */
+.featured { display: flex; flex-direction: column; gap: 1.6rem; }
+.feature {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem; align-items: center;
+  padding: 1.2rem; border-radius: 16px; background: var(--card); border: 1px solid var(--border);
+}
+.feature .shot { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+.feature img { display: block; width: 100%; height: auto; transition: transform .3s; }
+.feature .shot:hover img { transform: scale(1.02); }
+.feature h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+.feature p { color: var(--muted); font-size: .95rem; }
+.feature .note { font-size: .82rem; margin-top: .5rem; font-style: italic; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0; }
+.tags li {
+  font-size: .78rem; font-weight: 600; padding: .2rem .65rem; border-radius: 999px;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.links { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+/* Eğitim ve deneyim */
+.timeline { list-style: none; border-left: 2px solid var(--border); margin-left: .4rem; }
+.timeline li { position: relative; display: grid; grid-template-columns: 170px 1fr; gap: 1rem; padding: 0 0 1.8rem 1.6rem; }
+.timeline li::before {
+  content: ""; position: absolute; left: -7px; top: .45rem;
+  width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
+}
+.timeline .when { color: var(--muted); font-size: .9rem; padding-top: .1rem; }
+.timeline h3 { font-size: 1.05rem; }
+.timeline p { color: var(--muted); font-size: .95rem; }
+
 footer { text-align: center; padding: 2.5rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); }
+
+@media (max-width: 760px) {
+  .feature { grid-template-columns: 1fr; }
+  .timeline li { grid-template-columns: 1fr; gap: .2rem; }
+}
 
 @media (max-width: 600px) {
   .nav nav { display: none; }
+  section { padding: 3.5rem 0; }
+  .hero { min-height: auto; padding-top: 4rem; }
 }

@@ -1,7 +1,8 @@
 const GITHUB_USER = "tugba-akyldz";
 
-// Bu repo listede görünmesin (sitenin kendi reposu)
-const HIDDEN = [`${GITHUB_USER}.github.io`];
+// Bu repolar "Diğer projeler" listesinde görünmesin:
+// sitenin kendi reposu ve "Öne çıkan projeler" bölümünde elle gösterilenler
+const HIDDEN = [`${GITHUB_USER}.github.io`, "erp-satis-analizi", "bursbul", "basvuru-takip"];
 
 // GitHub'a ulaşılamazsa gösterilecek yedek liste
 const FALLBACK = [
@@ -17,7 +18,7 @@ function renderProjects(repos) {
   const box = document.getElementById("projects");
   const list = repos.filter(r => !r.fork && !HIDDEN.includes(r.name));
   if (list.length === 0) {
-    box.innerHTML = `<p class="muted">Henüz proje yok, yakında burada olacak!</p>`;
+    box.innerHTML = `<p class="muted">Diğer projeler yakında burada olacak.</p>`;
     return;
   }
   box.innerHTML = list.map(r => `
